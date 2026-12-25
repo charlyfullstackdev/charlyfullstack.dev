@@ -10,7 +10,7 @@ interface Props {
 const siteUrl = 'https://charlyfullstack.dev';
 const {
   title = 'charlyfullstack.dev — Carlos Andrés Rodríguez Ruiz | Ingeniería Full Stack',
-  description = 'Sitio oficial de charlyfullstack.dev (Carlos Andrés Rodríguez Ruiz). Desarrollador Full Stack en Santiago de Cali, Colombia: soluciones tecnológicas integrales bajo estándares ISO, metodologías ágiles y arquitectura sin deuda técnica.',
+  description = 'Sitio oficial de charlyfullstack.dev (Carlos Andrés Rodríguez Ruiz). Desarrollador Full Stack en Colombia: soluciones tecnológicas integrales bajo estándares ISO, metodologías ágiles y arquitectura sin deuda técnica.',
 } = Astro.props;
 
 const canonicalUrl = new URL(Astro.url.pathname, siteUrl).toString();
@@ -42,8 +42,8 @@ const structuredData = {
       description,
       address: {
         '@type': 'PostalAddress',
-        addressLocality: 'Santiago de Cali',
-        addressRegion: 'Valle del Cauca',
+        addressLocality: 'Santa Fé de Bogotá',
+        addressRegion: 'Cundinamarca',
         addressCountry: 'CO',
       },
       alumniOf: [

@@ -28,7 +28,7 @@ export const credentials: CredentialItem[] = [
     badge: 'FORMACIÓN BASE',
     title: 'Bachiller Académico',
     institution: 'Instituto Bolivariano Esdiseños del Valle',
-    detail: 'Base académica consolidada en Santiago de Cali con orientación creativa y analítica.',
+    detail: 'Base académica consolidada en Colombia con orientación creativa y analítica.',
   },
   {
     badge: '+20 CERTIFICACIONES',
