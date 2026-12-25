@@ -1,0 +1,38 @@
+---
+import { ArrowUp } from '@lucide/astro';
+
+const currentYear = new Date().getFullYear();
+---
+
+<footer class="bg-[#0B0F14] py-12" role="contentinfo">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 flex flex-col gap-8">
+    {/* Línea sutil con único degradado de marca */}
+    <div class="brand-gradient-line h-px w-full opacity-60" aria-hidden="true"></div>
+
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+      <div class="flex flex-col gap-2">
+        <p class="text-sm font-medium text-[#00D1FF]" style="font-family: var(--font-mono);">
+          charlyfullstack.dev
+        </p>
+        <p class="type-meta">
+          © {currentYear} Carlos Andrés Rodríguez Ruiz · Santiago de Cali, Colombia.
+        </p>
+        <p class="type-meta">
+          Operación alineada con Ley 1581 de 2012 (Habeas Data) y Ley 527 de 1999 (Comercio Electrónico — Colombia).
+        </p>
+      </div>
+
+      <div class="flex items-center gap-4">
+        <a
+          href="#inicio"
+          class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#111720] border border-[#E6EDF3]/15 text-xs text-[#E6EDF3] hover:border-[#00D1FF] hover:text-[#00D1FF] transition-colors"
+          style="font-family: var(--font-mono);"
+          aria-label="Volver al inicio de la página"
+        >
+          <ArrowUp size={16} stroke-width={1.75} aria-hidden="true" />
+          <span>↑ top</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>

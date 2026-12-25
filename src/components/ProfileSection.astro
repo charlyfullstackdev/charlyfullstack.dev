@@ -1,0 +1,139 @@
+---
+import {
+  GraduationCap,
+  BookOpen,
+  Award,
+  BadgeCheck,
+  Terminal,
+  Database,
+  ShieldCheck,
+  Briefcase,
+  Languages,
+} from '@lucide/astro';
+import { credentials, stackDomains } from '../data/profile';
+
+const credentialIcons = [GraduationCap, BookOpen, Award, BadgeCheck];
+const domainIcons = [Terminal, Database, ShieldCheck];
+---
+
+<section id="perfil" class="py-20 sm:py-24 border-b border-[#E6EDF3]/15" aria-labelledby="perfil-heading">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 flex flex-col gap-16">
+    {/* Encabezado */}
+    <div class="max-w-3xl flex flex-col gap-4">
+      <p class="type-eyebrow">01 // PERFIL_TÉCNICO</p>
+      <h2 id="perfil-heading" class="type-h2">De la terminal al modelo de negocio</h2>
+    </div>
+
+    {/* Narrativa + Valor Diferencial */}
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <div class="lg:col-span-7 flex flex-col gap-6">
+        <p class="type-body">
+          Soy <strong class="font-semibold text-[#E6EDF3]">Carlos Andrés Rodríguez Ruiz</strong>, desarrollador full stack con sede en Santiago de Cali, Colombia. Con 38 años de perspectiva y madurez profesional, abordo cada proyecto desde la arquitectura hasta el despliegue productivo sin perder de vista el retorno real para el negocio.
+        </p>
+        <p class="type-body">
+          Mi enfoque parte de una <strong class="font-semibold text-[#00D1FF]">postura científica sistémica</strong> y del <strong class="font-semibold text-[#00D1FF]">paradigma orientado a objetos</strong>. Integro estándares internacionales de ingeniería y prácticas ágiles para entregar software modular, verificable y fácil de mantener en el tiempo.
+        </p>
+        <p class="type-body">
+          No construyo piezas aisladas para que simplemente “corran” hoy: diseño sistemas limpios que reducen la fricción operativa, documentan sus decisiones técnicas y permiten iterar con confianza cuando el producto crece.
+        </p>
+      </div>
+
+      {/* Tarjetas de valor diferencial */}
+      <div class="lg:col-span-5 grid grid-cols-1 gap-4">
+        <article class="surface-card p-6 flex items-start gap-4">
+          <div class="p-2.5 rounded-lg bg-[#0B0F14] border border-[#00D1FF]/40 text-[#00D1FF] shrink-0">
+            <Briefcase size={24} stroke-width={1.75} aria-hidden="true" />
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <span class="type-meta text-[#00D1FF]">EXPERIENCIA EN PRODUCCIÓN</span>
+            <h3 class="type-h3 !text-[#E6EDF3] !text-lg !leading-6">1 año como Desarrollador Freelance</h3>
+            <p class="type-body text-sm leading-6 text-[#E6EDF3]/85">
+              Construcción y despliegue de productos digitales reales bajo criterios de rendimiento, claridad estructural y disponibilidad en la nube.
+            </p>
+          </div>
+        </article>
+
+        <article class="surface-card p-6 flex items-start gap-4">
+          <div class="p-2.5 rounded-lg bg-[#0B0F14] border border-[#3DDC97]/40 text-[#3DDC97] shrink-0">
+            <Languages size={24} stroke-width={1.75} aria-hidden="true" />
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <span class="type-meta text-[#3DDC97]">COMUNICACIÓN GLOBAL · INGLÉS C1</span>
+            <h3 class="type-h3 !text-[#E6EDF3] !text-lg !leading-6">+5 años como Profesor de Inglés</h3>
+            <p class="type-body text-sm leading-6 text-[#E6EDF3]/85">
+              Dominio de <strong class="text-[#3DDC97] font-medium">Inglés nivel C1</strong> que respalda comunicación técnica precisa, documentación clara y colaboración fluida con equipos y documentación internacional.
+            </p>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    {/* Bloque de Formación y Credenciales */}
+    <div class="flex flex-col gap-6">
+      <div class="flex items-center gap-4">
+        <h3 class="type-h3">Formación y Credenciales</h3>
+        <div class="h-px flex-1 bg-[#3DDC97]/30" aria-hidden="true"></div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {
+          credentials.map((item, idx) => {
+            const IconComponent = credentialIcons[idx] ?? Award;
+            return (
+              <article class="surface-card p-6 flex flex-col gap-3">
+                <div class="flex items-center justify-between gap-4">
+                  <span class="type-meta px-2.5 py-1 rounded bg-[#0B0F14] border border-[#00D1FF]/35 text-[#00D1FF]">
+                    {item.badge}
+                  </span>
+                  <IconComponent size={24} stroke-width={1.75} class="text-[#00D1FF] shrink-0" aria-hidden="true" />
+                </div>
+                <h4 class="text-lg font-medium text-[#E6EDF3] leading-7" style="font-family: var(--font-display);">
+                  {item.title}
+                </h4>
+                <p class="type-meta text-[#3DDC97]">{item.institution}</p>
+                <p class="text-sm leading-6 text-[#E6EDF3]/80">{item.detail}</p>
+              </article>
+            );
+          })
+        }
+      </div>
+    </div>
+
+    {/* Stack y Dominios Técnicos */}
+    <div class="flex flex-col gap-6">
+      <div class="flex items-center gap-4">
+        <h3 class="type-h3">Stack y Dominios Técnicos</h3>
+        <div class="h-px flex-1 bg-[#00D1FF]/30" aria-hidden="true"></div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {
+          stackDomains.map((domain, idx) => {
+            const IconComponent = domainIcons[idx] ?? Terminal;
+            return (
+              <article class="surface-panel p-6 flex flex-col gap-4">
+                <div class="flex items-center justify-between gap-3">
+                  <span class="type-meta text-[#00D1FF]">{domain.eyebrow}</span>
+                  <IconComponent size={20} stroke-width={1.75} class="text-[#3DDC97] shrink-0" aria-hidden="true" />
+                </div>
+                <h4 class="text-lg font-medium text-[#E6EDF3]" style="font-family: var(--font-display);">
+                  {domain.title}
+                </h4>
+                <ul class="flex flex-wrap gap-2 pt-1" aria-label={domain.title}>
+                  {domain.items.map((tech) => (
+                    <li
+                      class="px-3 py-1.5 rounded-lg bg-[#0B0F14] border border-[#E6EDF3]/15 text-xs text-[#E6EDF3] hover:border-[#00D1FF]/60 transition-colors"
+                      style="font-family: var(--font-mono);"
+                    >
+                      {tech}
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            );
+          })
+        }
+      </div>
+    </div>
+  </div>
+</section>

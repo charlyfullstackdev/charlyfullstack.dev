@@ -1,0 +1,136 @@
+---
+import { Menu, X, Terminal } from '@lucide/astro';
+import BrandLogo from './BrandLogo.astro';
+
+const navLinks = [
+  { href: '#inicio', label: 'Inicio' },
+  { href: '#perfil', label: 'Perfil' },
+  { href: '#metodo', label: 'Método' },
+  { href: '#identidad', label: 'Identidad' },
+  { href: '#portafolio', label: 'Portafolio' },
+  { href: '#ecosistema', label: 'Ecosistema' },
+];
+---
+
+<header
+  class="sticky top-0 z-50 w-full bg-[#0B0F14]/92 backdrop-blur-md border-b border-[#E6EDF3]/15"
+>
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+    <div class="flex h-16 lg:h-[72px] items-center justify-between gap-4">
+      <a
+        href="#inicio"
+        class="inline-flex items-center rounded-lg focus-visible:outline-2 focus-visible:outline-[#00D1FF]"
+        aria-label="charlyfullstack.dev — Volver al inicio"
+      >
+        <BrandLogo variant="horizontal" idPrefix="nav-logo" />
+      </a>
+
+      {/* Navegación Desktop */}
+      <nav aria-label="Navegación principal" class="hidden lg:flex items-center gap-1">
+        {
+          navLinks.map((item) => (
+            <a
+              href={item.href}
+              class="px-3 py-2 text-sm font-medium text-[#E6EDF3]/85 hover:text-[#00D1FF] transition-colors rounded-md"
+              style="font-family: var(--font-body);"
+            >
+              {item.label}
+            </a>
+          ))
+        }
+        <a
+          href="#ecosistema"
+          class="ml-4 inline-flex items-center gap-2 px-4 py-2 text-xs font-medium text-[#00D1FF] bg-[#111720] border border-[#00D1FF]/60 rounded-lg hover:bg-[#00D1FF] hover:text-[#0B0F14] transition-colors"
+          style="font-family: var(--font-mono);"
+        >
+          <Terminal size={16} stroke-width={1.75} aria-hidden="true" />
+          <span>&gt; contact.sh</span>
+        </a>
+      </nav>
+
+      {/* Botón Drawer Mobile */}
+      <button
+        id="mobile-menu-toggle"
+        type="button"
+        class="lg:hidden inline-flex items-center justify-center p-2.5 rounded-lg border border-[#E6EDF3]/15 bg-[#111720] text-[#E6EDF3] hover:border-[#00D1FF] hover:text-[#00D1FF] transition-colors"
+        aria-expanded="false"
+        aria-controls="mobile-nav-drawer"
+        aria-label="Abrir menú de navegación"
+      >
+        <span data-icon-open>
+          <Menu size={24} stroke-width={1.75} aria-hidden="true" />
+        </span>
+        <span data-icon-close class="hidden">
+          <X size={24} stroke-width={1.75} aria-hidden="true" />
+        </span>
+      </button>
+    </div>
+  </div>
+
+  {/* Drawer Mobile Accesible */}
+  <div
+    id="mobile-nav-drawer"
+    class="hidden lg:hidden border-t border-[#E6EDF3]/15 bg-[#0B0F14]"
+    role="region"
+    aria-label="Menú móvil"
+  >
+    <nav class="mx-auto max-w-6xl px-4 py-6 flex flex-col gap-2" aria-label="Navegación móvil">
+      {
+        navLinks.map((item, idx) => (
+          <a
+            href={item.href}
+            data-mobile-link
+            class="flex items-center justify-between px-4 py-3 rounded-lg text-base font-medium text-[#E6EDF3] hover:bg-[#111720] hover:text-[#00D1FF] border border-transparent hover:border-[#E6EDF3]/15 transition-colors"
+          >
+            <span>{item.label}</span>
+            <span class="type-meta text-[#00D1FF]/80">0{idx}</span>
+          </a>
+        ))
+      }
+      <div class="pt-4 mt-2 border-t border-[#E6EDF3]/15">
+        <a
+          href="#ecosistema"
+          data-mobile-link
+          class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-medium text-[#0B0F14] bg-[#00D1FF] rounded-lg hover:brightness-110 transition-all"
+          style="font-family: var(--font-mono);"
+        >
+          <Terminal size={16} stroke-width={1.75} aria-hidden="true" />
+          <span>&gt; contact.sh</span>
+        </a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const toggleBtn = document.getElementById('mobile-menu-toggle');
+  const drawer = document.getElementById('mobile-nav-drawer');
+  const openIcon = toggleBtn?.querySelector('[data-icon-open]');
+  const closeIcon = toggleBtn?.querySelector('[data-icon-close]');
+  const mobileLinks = drawer?.querySelectorAll('[data-mobile-link]');
+
+  const setDrawerOpen = (open: boolean) => {
+    if (!toggleBtn || !drawer) return;
+    toggleBtn.setAttribute('aria-expanded', String(open));
+    toggleBtn.setAttribute('aria-label', open ? 'Cerrar menú de navegación' : 'Abrir menú de navegación');
+    drawer.classList.toggle('hidden', !open);
+    openIcon?.classList.toggle('hidden', open);
+    closeIcon?.classList.toggle('hidden', !open);
+  };
+
+  toggleBtn?.addEventListener('click', () => {
+    const isExpanded = toggleBtn.getAttribute('aria-expanded') === 'true';
+    setDrawerOpen(!isExpanded);
+  });
+
+  mobileLinks?.forEach((link) => {
+    link.addEventListener('click', () => setDrawerOpen(false));
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && toggleBtn?.getAttribute('aria-expanded') === 'true') {
+      setDrawerOpen(false);
+      toggleBtn.focus();
+    }
+  });
+</script>

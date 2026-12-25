@@ -1,0 +1,123 @@
+---
+import { Cpu, Layers, RefreshCw, ShieldCheck, Scale, FileCheck, HeartHandshake } from '@lucide/astro';
+import { methodPillars, isoStandards, colombiaCompliance } from '../data/standards';
+
+const pillarIcons = [Cpu, Layers, RefreshCw];
+const legalIcons = [ShieldCheck, Scale, HeartHandshake];
+---
+
+<section
+  id="metodo"
+  class="py-20 sm:py-24 border-b border-[#E6EDF3]/15 bg-dot-grid"
+  aria-labelledby="metodo-heading"
+>
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 flex flex-col gap-16">
+    {/* Encabezado e introducción */}
+    <div class="max-w-3xl flex flex-col gap-4">
+      <p class="type-eyebrow">02 // INGENIERÍA_Y_GOBERNANZA</p>
+      <h2 id="metodo-heading" class="type-h2">Un método riguroso para software en producción</h2>
+      <p class="type-body">
+        Cada proyecto en <span class="text-[#00D1FF]" style="font-family: var(--font-mono);">charlyfullstack.dev</span> se ejecuta bajo una disciplina estructurada que une <strong class="font-semibold text-[#E6EDF3]">postura científica sistémica</strong>, <strong class="font-semibold text-[#E6EDF3]">Programación Orientada a Objetos (POO)</strong>, <strong class="font-semibold text-[#E6EDF3]">metodología Ágil</strong> y el marco de trabajo <strong class="font-semibold text-[#E6EDF3]">SCRUM</strong>. Así convertimos requisitos de negocio en arquitecturas verificables y listas para operar.
+      </p>
+    </div>
+
+    {/* Pilares metodológicos con línea conectora */}
+    <div class="relative">
+      <div
+        class="hidden md:block absolute top-10 left-8 right-8 h-px bg-[#00D1FF]/35 -z-0"
+        aria-hidden="true"
+      ></div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 relative z-10">
+        {
+          methodPillars.map((pillar, idx) => {
+            const IconComponent = pillarIcons[idx] ?? Cpu;
+            return (
+              <article class="surface-card p-6 flex flex-col gap-4">
+                <div class="flex items-center justify-between gap-4">
+                  <span
+                    class="inline-flex items-center justify-center h-9 px-3 rounded-lg bg-[#0B0F14] border border-[#00D1FF]/50 text-xs font-medium text-[#00D1FF]"
+                    style="font-family: var(--font-mono);"
+                  >
+                    FASE_{pillar.code}
+                  </span>
+                  <IconComponent size={24} stroke-width={1.75} class="text-[#3DDC97]" aria-hidden="true" />
+                </div>
+                <h3 class="type-h3 !text-[#E6EDF3] !text-lg !leading-7">{pillar.title}</h3>
+                <p class="text-sm leading-6 text-[#E6EDF3]/85">{pillar.description}</p>
+              </article>
+            );
+          })
+        }
+      </div>
+    </div>
+
+    {/* Bloque A — Estándares Internacionales ISO */}
+    <div class="flex flex-col gap-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div class="flex items-center gap-3">
+          <FileCheck size={24} stroke-width={1.75} class="text-[#00D1FF] shrink-0" aria-hidden="true" />
+          <h3 class="type-h3">Estándares Internacionales ISO</h3>
+        </div>
+        <span class="type-meta">7 normas aplicadas al ciclo de ingeniería</span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        {
+          isoStandards.map((std) => (
+            <article class="surface-card p-6 flex flex-col gap-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <span
+                  class="text-xs font-medium px-2.5 py-1 rounded bg-[#0B0F14] border border-[#00D1FF]/40 text-[#00D1FF]"
+                  style="font-family: var(--font-mono);"
+                >
+                  {std.code}
+                </span>
+                <span class="h-2 w-2 rounded-full bg-[#3DDC97]" aria-hidden="true"></span>
+              </div>
+              <h4 class="text-base font-medium text-[#E6EDF3] pt-1" style="font-family: var(--font-display);">
+                {std.name}
+              </h4>
+              <p class="text-sm leading-6 text-[#E6EDF3]/75">{std.scope}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+
+    {/* Bloque B — Marco Legal y Cumplimiento en Colombia */}
+    <div class="flex flex-col gap-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div class="flex items-center gap-3">
+          <Scale size={24} stroke-width={1.75} class="text-[#3DDC97] shrink-0" aria-hidden="true" />
+          <h3 class="type-h3">Marco Legal y Cumplimiento en Colombia</h3>
+        </div>
+        <span class="type-meta">Gobernanza normativa nacional</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {
+          colombiaCompliance.map((law, idx) => {
+            const IconComponent = legalIcons[idx] ?? Scale;
+            return (
+              <article class="surface-panel p-6 flex flex-col gap-3 border-[#3DDC97]/25">
+                <div class="flex items-center justify-between gap-3">
+                  <span
+                    class="text-xs font-medium text-[#3DDC97] tracking-wider"
+                    style="font-family: var(--font-mono);"
+                  >
+                    {law.code}
+                  </span>
+                  <IconComponent size={20} stroke-width={1.75} class="text-[#3DDC97] shrink-0" aria-hidden="true" />
+                </div>
+                <h4 class="text-lg font-medium text-[#E6EDF3] leading-6" style="font-family: var(--font-display);">
+                  {law.title}
+                </h4>
+                <p class="text-sm leading-6 text-[#E6EDF3]/80">{law.scope}</p>
+              </article>
+            );
+          })
+        }
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,151 @@
+---
+import { ArrowUpRight, Check, FolderGit2, Server, Terminal } from '@lucide/astro';
+import { projects } from '../data/projects';
+---
+
+<section
+  id="portafolio"
+  class="py-20 sm:py-24 border-b border-[#E6EDF3]/15 bg-dot-grid"
+  aria-labelledby="portafolio-heading"
+>
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 flex flex-col gap-12">
+    {/* Encabezado */}
+    <div class="max-w-3xl flex flex-col gap-4">
+      <p class="type-eyebrow">04 // PRODUCCIÓN_ACTIVA</p>
+      <h2 id="portafolio-heading" class="type-h2">Proyectos desplegados</h2>
+      <p class="type-body">
+        Soluciones reales en operación. Cada entrega combina arquitectura limpia, estándares web modernos y despliegue sobre infraestructura preparada para escalar.
+      </p>
+    </div>
+
+    {/* Cuadrícula escalable alimentada desde src/data/projects.ts */}
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+      {
+        projects.map((project) => (
+          <article class="lg:col-span-8 surface-panel overflow-hidden flex flex-col justify-between border-[#00D1FF]/45">
+            <div>
+              {/* Barra superior estilo IDE / despliegue */}
+              <div class="px-6 py-4 bg-[#0B0F14] border-b border-[#E6EDF3]/15 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                  <span
+                    class="text-xs font-medium px-2.5 py-1 rounded bg-[#111720] border border-[#00D1FF]/40 text-[#00D1FF]"
+                    style="font-family: var(--font-mono);"
+                  >
+                    PRJ #{project.index}
+                  </span>
+                  <span class="type-meta text-[#E6EDF3]/80">{project.category}</span>
+                </div>
+                <span
+                  class="inline-flex items-center gap-2 text-xs font-medium text-[#3DDC97]"
+                  style="font-family: var(--font-mono);"
+                >
+                  <span class="h-2 w-2 rounded-full bg-[#3DDC97]" aria-hidden="true"></span>
+                  {project.status}
+                </span>
+              </div>
+
+              {/* Contenido principal */}
+              <div class="p-6 sm:p-8 flex flex-col gap-6">
+                <div class="flex flex-col gap-2">
+                  <h3 class="type-h3 !text-[#E6EDF3] !text-2xl sm:!text-[1.75rem] !leading-9">
+                    <span class="text-[#00D1FF]" style="font-family: var(--font-mono);">
+                      {project.title}
+                    </span>
+                  </h3>
+                  <p class="type-body">{project.summary}</p>
+                </div>
+
+                {/* Aspectos técnicos destacados */}
+                <ul class="flex flex-col gap-2.5" aria-label={`Detalles técnicos de ${project.title}`}>
+                  {project.highlights.map((highlight) => (
+                    <li class="flex items-start gap-3 text-sm leading-6 text-[#E6EDF3]/85">
+                      <Check
+                        size={16}
+                        stroke-width={2}
+                        class="text-[#3DDC97] mt-1 shrink-0"
+                        aria-hidden="true"
+                      />
+                      <span>{highlight}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                {/* Etiquetas técnicas */}
+                <ul class="flex flex-wrap gap-2" aria-label={`Tecnologías de ${project.title}`}>
+                  {project.tags.map((tag) => (
+                    <li
+                      class="px-3 py-1 rounded-lg bg-[#0B0F14] border border-[#E6EDF3]/15 text-xs text-[#E6EDF3]/90"
+                      style="font-family: var(--font-mono);"
+                    >
+                      {tag}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+
+            {/* Footer de tarjeta con CTA en #00D1FF */}
+            <div class="px-6 sm:px-8 py-5 bg-[#0B0F14] border-t border-[#E6EDF3]/15 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div class="flex items-center gap-2 type-meta">
+                <Server size={16} stroke-width={1.75} class="text-[#00D1FF]" aria-hidden="true" />
+                <span>Infraestructura: {project.infrastructure}</span>
+              </div>
+
+              <a
+                href={project.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-primary w-full sm:w-auto"
+                aria-label={`Visitar sitio en producción ${project.domain} (se abre en una nueva pestaña)`}
+              >
+                <span>Visitar sitio en producción</span>
+                <ArrowUpRight size={20} stroke-width={1.75} aria-hidden="true" />
+              </a>
+            </div>
+          </article>
+        ))
+      }
+
+      {/* Bloque discreto de evolución continua estilo terminal */}
+      <aside
+        class="lg:col-span-4 surface-panel bg-[#0B0F14] p-6 sm:p-8 flex flex-col justify-between gap-8 border-dashed border-[#E6EDF3]/20"
+        aria-label="Próximos despliegues en desarrollo"
+      >
+        <div class="flex flex-col gap-5">
+          <div class="flex items-center justify-between gap-3">
+            <span class="type-meta text-[#3DDC97]">PIPELINE // CI/CD</span>
+            <FolderGit2 size={20} stroke-width={1.75} class="text-[#00D1FF]" aria-hidden="true" />
+          </div>
+
+          <div
+            class="p-4 rounded-lg bg-[#111720] border border-[#E6EDF3]/15 flex flex-col gap-2 text-xs leading-5"
+            style="font-family: var(--font-mono);"
+          >
+            <p class="text-[#3DDC97]">[+] Próximo despliegue en desarrollo...</p>
+            <p class="text-[#E6EDF3]/75">$ git status --branch</p>
+            <p class="text-[#00D1FF]">On branch main · arquitectura modular</p>
+            <p class="text-[#E6EDF3]/70">Build target: Cloudflare Pages Edge</p>
+          </div>
+
+          <p class="text-sm leading-6 text-[#E6EDF3]/80">
+            El portafolio se alimenta desde un registro desacoplado para documentar nuevas arquitecturas web, integraciones full stack y herramientas de código abierto a medida que pasan a producción.
+          </p>
+        </div>
+
+        <div class="pt-4 border-t border-[#E6EDF3]/15 flex items-center justify-between gap-3">
+          <span class="type-meta inline-flex items-center gap-2 text-[#E6EDF3]/80">
+            <Terminal size={16} stroke-width={1.75} class="text-[#3DDC97]" aria-hidden="true" />
+            ¿Tienes un proyecto en mente?
+          </span>
+          <a
+            href="#ecosistema"
+            class="text-xs font-medium text-[#00D1FF] hover:underline whitespace-nowrap"
+            style="font-family: var(--font-mono);"
+          >
+            Conectar →
+          </a>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>

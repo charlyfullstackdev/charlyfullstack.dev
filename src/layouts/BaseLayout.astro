@@ -1,0 +1,141 @@
+---
+import '../styles/global.css';
+import { allSocialUrls } from '../data/socials';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const siteUrl = 'https://charlyfullstack.dev';
+const {
+  title = 'charlyfullstack.dev — Carlos Andrés Rodríguez Ruiz | Ingeniería Full Stack',
+  description = 'Sitio oficial de charlyfullstack.dev (Carlos Andrés Rodríguez Ruiz). Desarrollador Full Stack en Santiago de Cali, Colombia: soluciones tecnológicas integrales bajo estándares ISO, metodologías ágiles y arquitectura sin deuda técnica.',
+} = Astro.props;
+
+const canonicalUrl = new URL(Astro.url.pathname, siteUrl).toString();
+const ogImageUrl = `${siteUrl}/assets/banner_pic.jpg`;
+const profileImageUrl = `${siteUrl}/assets/profile_pic.jpg`;
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': `${siteUrl}/#website`,
+      url: siteUrl,
+      name: 'charlyfullstack.dev',
+      description,
+      inLanguage: 'es-CO',
+      publisher: {
+        '@id': `${siteUrl}/#person`,
+      },
+    },
+    {
+      '@type': 'Person',
+      '@id': `${siteUrl}/#person`,
+      name: 'Carlos Andrés Rodríguez Ruiz',
+      alternateName: 'charlyfullstack.dev',
+      url: siteUrl,
+      image: profileImageUrl,
+      jobTitle: 'Desarrollador Full Stack de Soluciones Tecnológicas Integrales',
+      description,
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: 'Santiago de Cali',
+        addressRegion: 'Valle del Cauca',
+        addressCountry: 'CO',
+      },
+      alumniOf: [
+        {
+          '@type': 'EducationalOrganization',
+          name: 'SENA — Servicio Nacional de Aprendizaje',
+        },
+        {
+          '@type': 'EducationalOrganization',
+          name: 'Instituto Bolivariano Esdiseños del Valle',
+        },
+      ],
+      knowsLanguage: ['es', 'en'],
+      knowsAbout: [
+        'Full Stack Web Development',
+        'Software Architecture',
+        'Object-Oriented Programming',
+        'Agile & SCRUM',
+        'ISO/IEC 27001',
+        'ISO/IEC 25002',
+        'Cloudflare Pages',
+        'JavaScript',
+        'Python',
+        'Databases',
+        'Cybersecurity',
+        'Artificial Intelligence',
+      ],
+      sameAs: allSocialUrls,
+    },
+  ],
+};
+---
+
+<!doctype html>
+<html lang="es-CO" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0B0F14" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="author" content="Carlos Andrés Rodríguez Ruiz" />
+    <meta name="robots" content="index, follow" />
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+
+    {/* Favicon oficial derivado del isotipo local */}
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    {/* Google Fonts (Space Grotesk, Inter, JetBrains Mono) con display=swap */}
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    {/* Open Graph */}
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_CO" />
+    <meta property="og:site_name" content="charlyfullstack.dev" />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1254" />
+    <meta property="og:image:height" content="1254" />
+    <meta
+      property="og:image:alt"
+      content="charlyfullstack.dev — Carlos Andrés Rodríguez Ruiz, Ingeniería Full Stack"
+    />
+
+    {/* Twitter Cards */}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@charlyfullstack" />
+    <meta name="twitter:creator" content="@charlyfullstack" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+    <meta
+      name="twitter:image:alt"
+      content="charlyfullstack.dev — Carlos Andrés Rodríguez Ruiz, Ingeniería Full Stack"
+    />
+
+    {/* JSON-LD Schema.org (Person + WebSite) */}
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+  </head>
+
+  <body class="bg-[#0B0F14] text-[#E6EDF3] selection:bg-[#00D1FF] selection:text-[#0B0F14]">
+    <a href="#contenido-principal" class="skip-link">Saltar al contenido principal</a>
+    <slot />
+  </body>
+</html>

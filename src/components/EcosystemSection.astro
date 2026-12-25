@@ -1,0 +1,118 @@
+---
+import {
+  CodeXml,
+  Globe,
+  Newspaper,
+  BookOpen,
+  Briefcase,
+  MessageSquare,
+  Send,
+  MessagesSquare,
+  Terminal,
+  AtSign,
+  Cloud,
+  Share2,
+  CirclePlay,
+  Radio,
+  Camera,
+  Film,
+  Video,
+  ArrowUpRight,
+} from '@lucide/astro';
+import { socialCategories, type SocialIconKey } from '../data/socials';
+
+const iconRegistry: Record<SocialIconKey, typeof Globe> = {
+  code: CodeXml,
+  globe: Globe,
+  newspaper: Newspaper,
+  'book-open': BookOpen,
+  briefcase: Briefcase,
+  'message-square': MessageSquare,
+  send: Send,
+  'messages-square': MessagesSquare,
+  terminal: Terminal,
+  'at-sign': AtSign,
+  cloud: Cloud,
+  'share-2': Share2,
+  'play-circle': CirclePlay,
+  radio: Radio,
+  camera: Camera,
+  film: Film,
+  video: Video,
+};
+---
+
+<section
+  id="ecosistema"
+  class="py-20 sm:py-24 border-b border-[#E6EDF3]/15"
+  aria-labelledby="ecosistema-heading"
+>
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 flex flex-col gap-12">
+    {/* Encabezado */}
+    <div class="max-w-3xl flex flex-col gap-4">
+      <p class="type-eyebrow">05 // CONECTA_EN_RED</p>
+      <h2 id="ecosistema-heading" class="type-h2">Ecosistema charlyfullstack.dev</h2>
+      <p class="type-body">
+        Explora mis repositorios y publicaciones técnicas, acompáñame en transmisiones de código en vivo o inicia una conversación directa para evaluar tu próximo proyecto digital.
+      </p>
+    </div>
+
+    {/* 4 categorías escaneables con los 17 enlaces exactos */}
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+      {
+        socialCategories.map((category, categoryIndex) => (
+          <div class="surface-panel p-6 sm:p-8 flex flex-col gap-6">
+            <div class="flex flex-col gap-2 pb-4 border-b border-[#E6EDF3]/15">
+              <div class="flex items-center justify-between gap-3">
+                <h3 class="type-h3 !text-xl !leading-7">{category.title}</h3>
+                <span class="type-meta text-[#00D1FF]">
+                  0{categoryIndex + 1} · {category.links.length} canales
+                </span>
+              </div>
+              <p class="text-sm leading-6 text-[#E6EDF3]/75">{category.description}</p>
+            </div>
+
+            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3" aria-label={category.title}>
+              {category.links.map((social) => {
+                const IconComponent = iconRegistry[social.icon];
+                return (
+                  <li>
+                    <a
+                      href={social.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={social.ariaLabel}
+                      class="group flex items-center justify-between gap-3 p-3.5 rounded-lg bg-[#0B0F14] border border-[#E6EDF3]/15 hover:border-[#00D1FF] hover:bg-[#141B24] transition-colors"
+                    >
+                      <div class="flex items-center gap-3 min-w-0">
+                        <span class="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-[#111720] border border-[#E6EDF3]/10 text-[#00D1FF] group-hover:border-[#00D1FF]/50 shrink-0 transition-colors">
+                          <IconComponent size={20} stroke-width={1.75} aria-hidden="true" />
+                        </span>
+                        <div class="min-w-0">
+                          <span
+                            class="block text-sm font-medium text-[#E6EDF3] group-hover:text-[#00D1FF] transition-colors truncate"
+                            style="font-family: var(--font-display);"
+                          >
+                            {social.name}
+                          </span>
+                          <span class="block type-meta truncate">{social.handle}</span>
+                        </div>
+                      </div>
+
+                      <ArrowUpRight
+                        size={16}
+                        stroke-width={1.75}
+                        class="text-[#E6EDF3]/50 group-hover:text-[#3DDC97] shrink-0 transition-colors"
+                        aria-hidden="true"
+                      />
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

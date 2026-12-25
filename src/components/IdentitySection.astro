@@ -1,0 +1,131 @@
+---
+import {
+  Compass,
+  Target,
+  Lightbulb,
+  Zap,
+  Leaf,
+  Shield,
+  CircleCheck,
+  RefreshCw,
+} from '@lucide/astro';
+import BrandLogo from './BrandLogo.astro';
+import {
+  brandMission,
+  brandVision,
+  institutionalPrinciples,
+  institutionalValues,
+} from '../data/profile';
+
+const iconMap = {
+  lightbulb: Lightbulb,
+  zap: Zap,
+  leaf: Leaf,
+  shield: Shield,
+  'check-circle': CircleCheck,
+  'refresh-cw': RefreshCw,
+};
+---
+
+<section
+  id="identidad"
+  class="py-20 sm:py-24 border-b border-[#E6EDF3]/15"
+  aria-labelledby="identidad-heading"
+>
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 flex flex-col gap-16">
+    {/* Encabezado + Identidad visual oficial */}
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <div class="lg:col-span-8 flex flex-col gap-4">
+        <p class="type-eyebrow">03 // ARQUITECTURA_DE_MARCA</p>
+        <h2 id="identidad-heading" class="type-h2">
+          Propósito, principios técnicos y carácter ético
+        </h2>
+        <p class="type-body max-w-2xl">
+          La ingeniería sin criterio se convierte en deuda; la tecnología sin ética pierde sentido. Esta es la arquitectura estratégica que guía cada línea de código, cada decisión de negocio y cada contenido publicado bajo <span class="text-[#00D1FF]" style="font-family: var(--font-mono);">charlyfullstack.dev</span>.
+        </p>
+      </div>
+
+      {/* Logotipo versión completa con zona de seguridad obligatoria */}
+      <div class="lg:col-span-4 flex justify-start lg:justify-end">
+        <div class="surface-panel bg-[#0B0F14] flex flex-col items-center justify-center w-full sm:w-auto">
+          <BrandLogo variant="full" idPrefix="identity-logo" />
+        </div>
+      </div>
+    </div>
+
+    {/* Misión y Visión lado a lado en desktop */}
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <article class="surface-panel p-8 flex flex-col gap-4 border-t-2 border-t-[#00D1FF]">
+        <div class="flex items-center justify-between gap-4">
+          <span class="type-meta text-[#00D1FF]">DIRECTRIZ // MISIÓN</span>
+          <Target size={24} stroke-width={1.75} class="text-[#00D1FF]" aria-hidden="true" />
+        </div>
+        <h3 class="type-h3 !text-[#E6EDF3]">Misión</h3>
+        <p class="type-body text-[#E6EDF3]/90">{brandMission}</p>
+      </article>
+
+      <article class="surface-panel p-8 flex flex-col gap-4 border-t-2 border-t-[#3DDC97]">
+        <div class="flex items-center justify-between gap-4">
+          <span class="type-meta text-[#3DDC97]">HORIZONTE // VISIÓN</span>
+          <Compass size={24} stroke-width={1.75} class="text-[#3DDC97]" aria-hidden="true" />
+        </div>
+        <h3 class="type-h3 !text-[#E6EDF3]">Visión</h3>
+        <p class="type-body text-[#E6EDF3]/90">{brandVision}</p>
+      </article>
+    </div>
+
+    {/* Principios Institucionales (iconos Lucide en #00D1FF) */}
+    <div class="flex flex-col gap-6">
+      <div class="flex items-center gap-4">
+        <h3 class="type-h3">Principios Institucionales</h3>
+        <div class="h-px flex-1 bg-[#00D1FF]/35" aria-hidden="true"></div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {
+          institutionalPrinciples.map((principle) => {
+            const IconComponent = iconMap[principle.icon];
+            return (
+              <article class="surface-card p-6 flex flex-col gap-4">
+                <div class="inline-flex h-12 w-12 items-center justify-center rounded-lg bg-[#0B0F14] border border-[#00D1FF]/40 text-[#00D1FF]">
+                  <IconComponent size={24} stroke-width={1.75} aria-hidden="true" />
+                </div>
+                <h4 class="text-xl font-medium text-[#E6EDF3]" style="font-family: var(--font-display);">
+                  {principle.title}
+                </h4>
+                <p class="text-sm leading-6 text-[#E6EDF3]/85">{principle.description}</p>
+              </article>
+            );
+          })
+        }
+      </div>
+    </div>
+
+    {/* Valores Institucionales (iconos Lucide en #3DDC97) */}
+    <div class="flex flex-col gap-6">
+      <div class="flex items-center gap-4">
+        <h3 class="type-h3">Valores Institucionales</h3>
+        <div class="h-px flex-1 bg-[#3DDC97]/35" aria-hidden="true"></div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {
+          institutionalValues.map((value) => {
+            const IconComponent = iconMap[value.icon];
+            return (
+              <article class="surface-card p-6 flex flex-col gap-4">
+                <div class="inline-flex h-12 w-12 items-center justify-center rounded-lg bg-[#0B0F14] border border-[#3DDC97]/40 text-[#3DDC97]">
+                  <IconComponent size={24} stroke-width={1.75} aria-hidden="true" />
+                </div>
+                <h4 class="text-xl font-medium text-[#E6EDF3]" style="font-family: var(--font-display);">
+                  {value.title}
+                </h4>
+                <p class="text-sm leading-6 text-[#E6EDF3]/85">{value.description}</p>
+              </article>
+            );
+          })
+        }
+      </div>
+    </div>
+  </div>
+</section>
